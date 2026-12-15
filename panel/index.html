@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>GPU Fleet Monitor</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <header>
+    <div class="heading">
+      <div class="page-title">
+        <button id="back" class="icon" title="返回服务器总览" aria-label="返回服务器总览" hidden>←</button>
+        <h1 id="title">服务器总览</h1>
+      </div>
+      <div class="actions">
+        <button id="refresh" class="icon" title="立即刷新" aria-label="立即刷新">↻</button>
+        <button id="settings" class="icon" title="监控设置" aria-label="监控设置" aria-expanded="false" aria-controls="editor">⚙</button>
+      </div>
+    </div>
+    <div id="summary">正在读取配置…</div>
+  </header>
+  <main>
+    <p id="problem" role="alert" hidden></p>
+    <form id="editor" hidden>
+      <h2>监控设置</h2>
+      <label>SSH 别名 <span class="hint">每行一台，按行序显示</span>
+        <textarea name="servers" rows="5" spellcheck="false" autocomplete="off"></textarea>
+      </label>
+      <div class="numbers">
+        <label>刷新间隔（秒）<input type="number" name="refreshInterval" min="1" max="3600" required></label>
+        <label>SSH 超时（秒）<input type="number" name="sshTimeout" min="1" max="90" required></label>
+      </div>
+      <div class="switches">
+        <label><input type="checkbox" name="showTemperature"> 温度</label>
+        <label><input type="checkbox" name="showPower"> 功耗</label>
+        <label><input type="checkbox" name="compactMode"> 紧凑布局</label>
+      </div>
+      <p id="invalid" role="alert" hidden></p>
+      <div class="actions"><button type="submit" class="primary">保存</button><button type="button" id="cancel">取消</button></div>
+    </form>
+    <p id="empty" hidden>暂无监控服务器。打开监控设置添加 SSH 别名。</p>
+    <div id="fleet"></div>
+  </main>
+  <script type="module" src="main.mjs"></script>
+</body>
+</html>

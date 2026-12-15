@@ -1,0 +1,21 @@
+{
+  "manifestVersion": 2,
+  "id": "gpu-fleet-monitor",
+  "name": "GPU Fleet Monitor",
+  "version": "0.3.1",
+  "description": "通过本机 SSH 在侧边栏查看各服务器的 CPU 和内存，点击查看该机所有 NVIDIA GPU 的设备与进程详情。",
+  "engines": { "orca": ">=1.4.246" },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.mjs",
+  "contributes": {
+    "panels": [{
+      "id": "fleet",
+      "title": "GPU Fleet Monitor",
+      "icon": "gauge",
+      "ui": "html",
+      "entry": "panel/index.html"
+    }]
+  },
+  "capabilities": [{ "kind": "storage:own" }]
+}
